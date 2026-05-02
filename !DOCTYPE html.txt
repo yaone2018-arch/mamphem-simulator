@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MamPhem Mini-Mock Simulator</title>
+    <style>
+        body { font-family: 'Helvetica', sans-serif; background: #f4f4f4; padding: 20px; }
+        .card { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .header { background: #003366; color: white; padding: 15px; text-align: center; border-radius: 8px 8px 0 0; }
+        .option { display: block; margin: 10px 0; padding: 12px; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; }
+        .option:hover { background: #eef; }
+        #feedback { font-weight: bold; margin-top: 15px; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header"><h2>MamPhem Exam Simulator</h2></div>
+        <div id="quiz">
+            <p id="question">Loading question...</p>
+            <div id="options"></div>
+            <div id="feedback"></div>
+        </div>
+    </div>
+
+    <script>
+        // THIS IS YOUR QUESTION BANK
+        const questions = [
+            { q: "Simplify: 5x + 3y - 2x + y", a: ["3x + 4y", "7x + 2y", "3x + 2y", "6x+4y"], correct: "3x + 4y" },
+            { q: "Expand: 3(2x - 4)", a: ["6x - 4", "6x - 12", "5x - 7", "6x+12"], correct: "6x - 12" },
+            { q: "Solve for x: 2x + 5 = 11", a: ["x=3", "x=8", "x=6", "x=2"], correct: "x=3" }
+        ];
+
+        function loadQuestion(i) {
+            document.getElementById('question').innerText = questions[i].q;
+            const optDiv = document.getElementById('options');
+            optDiv.innerHTML = '';
+            questions[i].a.forEach(opt => {
+                let btn = document.createElement('div');
+                btn.className = 'option';
+                btn.innerText = opt;
+                btn.onclick = () => check(opt, questions[i].correct);
+                optDiv.appendChild(btn);
+            });
+        }
+
+        function check(sel, cor) {
+            const feed = document.getElementById('feedback');
+            feed.innerText = (sel === cor) ? "Correct! [A1]" : "Try again — check your signs!";
+            feed.style.background = (sel === cor) ? "#d4edda" : "#f8d7da";
+        }
+        loadQuestion(0);
+    </script>
+</body>
+</html>
